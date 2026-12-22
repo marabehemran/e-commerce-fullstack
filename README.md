@@ -61,8 +61,10 @@ cd e-commerce-fullstack
 ```bash
 cd back-node
 npm install
-npm start
+npx nodemon app.js
 ```
+
+To add Arabic sample data, run `npm run seed:arabic`.
 
 ### Frontend
 
@@ -71,7 +73,7 @@ Open another terminal:
 ```bash
 cd front-react
 npm install
-npm start
+npm run dev
 ```
 
 The backend runs locally on `http://localhost:8000`.
@@ -80,7 +82,21 @@ The backend runs locally on `http://localhost:8000`.
 
 The backend requires environment variables for the database connection, JWT authentication, Stripe, and other configuration.
 
-Create your own `.env` file before running the backend.
+Create `back-node/.env` before running the backend:
+
+```env
+PORT=8000
+NODE_ENV=development
+BASE_URL=http://localhost:8000
+DB_URI=
+JWT_SECRET_KEY=
+JWT_EXPIRE_TIME=
+EMAIL_HOST=
+EMAIL_PORT=
+EMAIL_USER=
+EMAIL_PASSWORD=
+STRIPE_SECRET=
+```
 
 Do not commit your `.env` file or secret keys to GitHub.
 
